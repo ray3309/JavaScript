@@ -1,0 +1,15 @@
+{
+    "editor.quickSuggestionsDelay": 1,
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "on",
+        "strings": "on"
+    },
+    "emmet.variables": {
+        "lang": "ko",
+        "stylesheet": "css/style.css"
+    },
+    "emmet.triggerExpansionOnTab": true,
+    "emmet.showExpandedAbbreviation": "always",
+    "liveServer.settings.port": 8086
+}

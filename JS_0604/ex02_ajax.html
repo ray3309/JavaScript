@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>Document</title>
+</head>
+<div id="target"></div>
+<button id="btn1">데이터 불러오기</button>
+
+<body>
+    <script>
+        // $.ajax({
+        //     url : "http://192.168.0.3:8080/Web_0601_AJAX/boardDetail.jsp?num=1",
+        //     type: "POST",
+        //     data: "전송 데이터",
+        //     dataType: "JSON"            
+        //     success: function(data){
+        //      전송이 성공하면 실행할 코드
+        //     },
+        //     error:function(){
+        //      전송 실패시 실행 코드 
+        //     }
+        // })        
+        $(() => {
+            $("#btn1").click(() => {
+                $.ajax({
+                    url: "http://192.168.0.3:8080/Web_0604_AJAX/BoardDetail.jsp?num=1",
+                    dataType: "JSON",
+                    success: function (data) {
+                        $("#target").empty();
+                        // $("#target").append(`<p>Num : ${data.num}<br>Subject : ${data.subject}<br>Writer : ${data.writer}<br>
+                        //                      Contents : ${data.bcont}<br>hit : ${data.hit}<br>IP : ${data.reip}<br>Date : ${data.rdate}<br></p>`);
+
+                        $("#target").append(`<p>Num : ${data.num}</p>`)
+                                    .append(`<p>Subject : ${data.subject}</p>`)
+                                    .append(`<p>Writer : ${data.writer}</p>`)
+                                    .append(`<p>Contents : ${data.bcont}</p>`)
+                                    .append(`<p>hit : ${data.hit}</p>`)
+                                    .append(`<p>IP : ${data.reip}</p>`)
+                                    .append(`<p>Date : ${data.rdate}</p>`)
+                        /*
+                        document.write(`Num : ${data.num}<br>`);
+                        document.write(`Subject : ${data.subject}<br>`);
+                        document.write(`Writer : ${data.writer}<br>`);                                
+                        document.write(`Contents : ${data.bcont}<br>`);                                
+                        document.write(`hit : ${data.hit}<br>`);
+                        document.write(`IP : ${data.reip}<br>`);                                
+                        document.write(`Date : ${data.rdate}<br>`);                    
+                        */
+                    },
+                    error: function (e) {
+                        console.log(e);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

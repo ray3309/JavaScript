@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var sum = 0;    // 전역 변수
+        function addNumber(){
+            var result; //스코프 지역 변수
+            sum = 10 + 20;
+            result = 10 * 20;
+        }
+        addNumber();            // 함수 호출
+        console.log(sum);       // 30
+        console.log(result);    // Uncaught ReferenceError: result is not defined
+    </script>
+</body>
+</html>

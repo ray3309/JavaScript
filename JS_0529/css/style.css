@@ -1,0 +1,69 @@
+@charset "UTF-8";
+
+body {   
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;    
+    height: 100vh;
+    font-size: 1.2em;
+    background-color: darkgray;
+} 
+
+h1{
+    color: rgb(11, 240, 202);
+    text-align: center;
+}
+
+#container{
+    width: 500px;
+    margin: auto;
+}
+
+ table{
+    border-collapse: collapse;
+    width: 100%;    
+    color: gray;
+    background-color: yellow;
+    border: 1px solid black;
+}
+
+tr, td{
+    padding: 8px;
+    text-align: center;
+    border: 1px solid black;
+}
+
+ .target > tr:hover{
+    background-color: cornflowerblue;
+}
+
+thead > tr, th{
+    border: 1px solid black;
+    color: blue;
+    background-color: white;
+}
+
+/*tr의 item이 홀수번째 일때*/
+tbody > tr:nth-child(odd):hover{
+    background-color: coral;
+}
+
+/*tr의 item이 짝수번째 일때*/
+tbody > tr:nth-child(even):hover{
+    background-color: cadetblue;
+}
+
+tfoot > td, tr{
+    background-color: white;
+}
+
+#btn1, #btn2, #btn3{
+    background-color: aquamarine;
+    color: rgb(106, 169, 241);
+    border: 2px solid #ddd;
+    
+}
+#btn1:hover,#btn2:hover,#btn3:hover{
+    background-color: bisque;
+}

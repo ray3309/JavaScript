@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        table {
+            width: 100px;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th {
+            border: 1px solid #000;
+            background-color: #f0f0f0;
+        }
+
+        td {
+            border: 1px solid #000;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let limitRow = parseInt(prompt("Row 반복할 숫자: "));
+        let limitCol = parseInt(prompt("Column반복할 숫자: "));
+
+        document.write("<table>");
+        document.write(`<tr><th colspan='${limitCol}'>반복문을 이용한 테이블</th></tr>`);
+
+        for(let i = 0; i < limitRow; i++) {
+            document.write("<tr>");
+            for(let j = 0; j < limitCol; j++) {
+                document.write(`<td>${i * limitCol + j}</td>`);
+            }
+            document.write("</tr>");
+        }
+        document.write("</table>");
+    </script>
+</body>
+</html>

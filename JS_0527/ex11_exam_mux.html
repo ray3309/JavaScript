@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            /* width: ; */
+            padding-top: 10%;
+            margin-top: 50px;
+        }
+
+        td,
+        tr {
+            border: 1px dotted #000;
+            width: 120px;
+            height: 70px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="number" id="dan" name="dan">
+    <select id="range" name="range">
+        <option value="3">3</option>
+        <option value="5">5</option>
+        <option value="7">7</option>
+        <option value="9">9</option>
+    </select>
+    <input type="color" id="color" name="color">
+    <button onClick="calc_mux()">click</button>
+    <table id="target">
+        </div>
+        <script>
+            function calc_mux() {
+                let dan = parseInt(document.getElementById("dan").value);
+                let range = parseInt(document.getElementById("range").value);
+                let color = document.getElementById("color").value;
+                let tag = "";
+                let text = "";
+                for (let i = 0; i <= 9; i++) {
+                    tag += "<tr>";
+
+
+                    for (let j = dan - (Math.floor(range / 2)); j <= dan + (Math.floor(range / 2)); j++) {
+
+                        if (j == parseInt(document.getElementById("dan").value)) {
+                            if (i === 0) {
+                                tag += "<td style='background-color: " + color + "'>" + j + "단" + "</td>";
+                            } else {
+                                tag += "<td style='background-color: " + color + "'>" + j + " x " + i + " = " + (j * i) + "</td>";
+                            }
+                        } else {
+                            if (i === 0) {
+                                tag += "<td>" + j + "단" + "</td>";
+                            } else {
+                                tag += "<td>" + j + " x " + i + " = " + (j * i) + "</td>";
+                            }
+                        }
+                    }
+                    tag += "</tr>";
+                }
+                document.getElementById("target").innerHTML = tag;
+            }
+        </script>
+</body>
+
+</html>

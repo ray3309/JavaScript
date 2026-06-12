@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex02_map</title>
+</head>
+<body>
+    <div id="container">
+        <h1>Map활용</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>이름</th>
+                    <th>나이</th>
+                </tr>
+            </thead>
+            <tbody id="target"></tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">
+                        <button id="btn1" class="button" >클릭1</button>
+                        <button id="btn2" class="button" >클릭2</button>
+                        <button id="btn3" class="button" >클릭3</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div> 
+    
+    <script>
+        let myData =[{num: 1, name: "윤희상", age: 43},
+                     {num: 2, name: "박수용", age: 43},
+                     {num: 3, name: "김수지", age: 20}];
+        
+        // 일반 for문으로 처리
+        document.getElementById("btn1").addEventListener('click', function(){
+ 
+            let target = document.getElementById("target");
+            target.innerHTML = '';            
+              
+            for (let index = 0; index < myData.length; index++) {           
+                let row = document.createElement('tr');
+
+                let numCell = document.createElement('td');
+                numCell.innerHTML = item.num;                                
+
+                let nameCell = document.createElement('td');
+                nameCell.innerHTML = item.name;
+
+                let ageCell = document.createElement('td');                
+                ageCell.innerHTML = item.age;
+
+                row.append(numCell);
+                row.append(nameCell);
+                row.append(ageCell);
+
+                target.appendChild(row);
+            };
+        });
+
+        let myData2 =[{num: 1, name: "윤희상", age: 43},
+                     {num: 2, name: "박수용", age: 43},
+                     {num: 3, name: "김수지", age: 20},
+                     {num: 4, name: "박수지", age: 22},
+                     {num: 5, name: "한수지", age: 23},
+                     {num: 6, name: "최수지", age: 24},
+                     {num: 7, name: "허수지", age: 25},
+                     {num: 8, name: "백수지", age: 26}];
+
+        // for~Each 구문으로 처리
+        document.getElementById("btn2").addEventListener('click', function(){ 
+             let target = document.getElementById("target");
+            target.innerHTML = '';   
+
+            myData2.forEach(e => {
+                let row = document.createElement('tr');
+                let num = document.createElement('td');
+                num.innerHTML = e.num;
+
+                let name = document.createElement('td');
+                name.innerHTML = e.name;
+
+                let age = document.createElement('td');
+                age.innerHTML = e.age;
+
+                row.append(num);                
+                row.append(name);
+                row.append(age);
+
+                target.appendChild(row);
+            });
+        });
+
+        const myData3 =[{num: 1, name: "윤희상", age: 43},                     
+                     {num: 3, name: "김수지", age: 20},
+                     {num: 4, name: "박수지", age: 22},
+                     {num: 5, name: "한수지", age: 23},
+                     {num: 6, name: "최수지", age: 24},
+                     {num: 7, name: "허수지", age: 25},
+                     {num: 8, name: "백수지", age: 26}];
+
+        // map을 사용해서 처리
+        document.getElementById("btn3").addEventListener('click', function(){
+            let target = document.getElementById('target');
+            target.innerHTML= '';  
+
+            myData3.map((e) => {
+                let row = document.createElement('tr');
+                let num = document.createElement('td');
+                num.innerHTML = e.num;
+
+                let name = document.createElement('td');
+                name.innerHTML = e.name;
+                let age = document.createElement('td');
+                age.innerHTML = e.age;
+
+                row.append(num);
+                row.append(name);
+                row.append(age);
+
+                target.appendChild(row);
+            })
+        });
+    </script>
+</body>
+</html>

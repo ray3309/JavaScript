@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{background-color: #0c3268;}
+        p {
+            margin-top: 80px;
+            font-size: 2em;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 1px 2px 1px rgba(0, 0, 0, 0.0);            
+            color: orchid;
+        }
+
+        strong{
+            color: rgb(233,13,31);
+            font-size: 2.2em;
+            text-align: center;
+        }
+
+        p strong{
+            color: yellow;
+            font-size: 2.2em;            
+        }
+
+        strong p{
+            color: rgb(233,13,31);
+            font-size: 2.2em;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <script>
+        let session = prompt("관심 세션을 선택 1-마케팅, 2-개발, 3-디자인");
+        switch(session) {
+            case "1":
+                document.write("<p>마케팅은 <strong>201호</strong> 에서 진행</p>");
+                break;
+            case "2":
+                document.write("<p>개발은 <strong>203호</strong> 에서 진행</p>");
+                break;
+            case "3":
+                document.write("<p>디자인은 <strong>205호</strong> 에서 진행</p>");
+                break;
+            default:
+                document.write("<strong><p>잘못된 입력입니다.</p></strong>");
+        }
+    </script>
+</body>
+</html>

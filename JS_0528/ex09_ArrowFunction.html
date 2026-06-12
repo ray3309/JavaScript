@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex09_ArrowFunction</title>
+</head>
+
+<body>
+    <div id="target"></div>
+    <br>
+    <div id="target2"></div>
+    <script>
+        // 매개변수가 2개 이상일때 화살표 함수 변경
+        let sum = function(a,b){
+            return a + b;
+        };
+        document.getElementById("target").innerHTML = sum(30, 70);
+
+        let sum2 = (a,b) => a+b;
+        document.getElementById("target2").innerHTML = sum2(10, 20);
+
+    </script>
+</body>
+</html>

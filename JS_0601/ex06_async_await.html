@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>async_await</title>
+</head>
+<body>
+    <script>
+        // 정리)
+        // async 비동기 함수 선언 내부에 await 사용 가능하게 해줌
+        // await => Promis가 완료될 때까지 대기
+        // try ~ catch 사용 가능
+        // Must async 함수 내부에서만 가능
+        // async/await : Promise의 가독성Up
+        // 병렬 실행 Promise.all()과 함께 사용
+        function delay(msg, time){
+            return new Promise(resolve =>{
+                setTimeout(()=>{
+                    resolve(msg);
+                },time)
+            })
+        }
+
+        //async 함수 앞에 붙여서 비동기 함수로 만드는 키워드
+        //Promise가 종료될 때 까지 await 설정
+        async function run() {
+            // await 키워드로 Promise가 끝날 때까지 wait, 결과값을 리턴
+            let m1 = await delay("1초 후 실행", 1000);
+            console.log(m1);
+
+            let m2 = await delay("2초 후 실행", 1000);
+            console.log(m2);
+
+            let m3 = await delay("3초 후 실행", 1000);
+            console.log(m3);
+        }
+        run();
+        //async function run2() {
+        async function run2() {
+            let m1 = await delay("await 없이, 1초 후 실행", 1000);
+            console.log(m1);
+        }
+        run2();
+    </script>
+</body>
+</html>

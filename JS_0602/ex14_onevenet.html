@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <style>
+        #target p{
+            background-color: orange;
+            width: 100%;
+            color: aliceblue
+        }
+    </style>
+</head>
+<body>
+    <div style="width: 200px; margin: auto;">
+        <div id="target"></div>
+        <button id="btn1">Click</button>
+    </div>
+    <script>
+        $(function(){
+            $('#btn1').click(() => {
+                $('#target').empty;
+
+                let arr1 = ["돈까스", "카레", "냉면", "순대국", "김치찌개", "김밥"];
+
+                $.each(arr1, function(i, e){
+                    $('#target').append(`<p><span>${e}</span></p>`);
+                });
+            });
+        });
+
+        $(function(){
+            // target 요소의 p span 요소에 마우스 오버 또는 포커스 이벤트가 발생하면, p 요소의 배경색을 파란색으로 변경
+            $('#target').on("mouseover focus", "p span", function(){
+                $('p').css('background-color', 'blue');
+            });            
+        });
+    </script>
+    
+</body>
+</html>

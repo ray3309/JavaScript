@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function multiple(a, b=5, c=10){
+            return a*b+c;
+        }
+        let result = multiple(2, 10, 20);
+        document.write(`multiple(2, 10, 20) : ${result} <br>`);
+        
+        result = multiple(10, 20);
+        document.write(`multiple(10, 20) : ${result} <br>`);
+
+        result = multiple(30);
+        document.write(`multiple(30) : ${result} <br>`);
+    </script>
+</body>
+</html>

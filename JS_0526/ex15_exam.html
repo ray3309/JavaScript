@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3의 배수 찾기</title>
+
+<style>
+
+	body{
+		display:flex;
+		flex-direction:column;
+		align-items:center;
+		justify-content:center;
+		min-height:100vh;
+		background:#111;
+		color:white;
+		font-size:1.2em;
+	}
+
+	table{
+		border-collapse:collapse;
+		margin-top:20px;
+	}
+
+	td{
+		width:70px;
+		height:70px;
+		border:1px solid #555;
+		text-align:center;
+		font-size:25px;
+		font-weight:bold;
+	}
+
+	p{
+		color:red;
+		font-size:32px;
+		font-weight:bold;
+	}
+
+</style>
+</head>
+
+<body>
+
+<h2>3의 배수 찾기</h2>
+
+<script>
+
+	let userNumber = parseInt(prompt("몇까지 3의 배수를 찾을까요?", "100"));
+
+	let count = 0;
+
+	// 한 줄에 들어갈 칸 개수
+	let xCnt = 5;
+
+	if(userNumber !== null){
+
+		document.write("<table>");
+		document.write("<tr>");
+
+		for(let nloop = 1; nloop <= userNumber; nloop++){
+
+			if(nloop % 3 === 0){
+				count++;
+				document.write(`<td>${nloop}</td>`);
+
+				// xCnt개마다 줄바꿈
+				if(count % xCnt === 0){
+					document.write("</tr><tr>");
+				}
+			}
+		}
+
+		document.write("</tr>");
+		document.write("</table>");
+
+		document.write(`<p>${userNumber}까지 3의 배수의 갯수 : ${count}</p>`);
+	}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Ajax 예제</h1>
+        <table>
+            <thead>
+                <tr>
+                    <td>이름</td>
+                    <td>메세지</td>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr id="result">
+                    <td id="name"></td>
+                    <td id="msg"></td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr><td colspan="2"><button id="btn">클릭</button></td></tr>
+            </tfoot>
+        </table>
+    </div> 
+    <script>
+
+        function sendAjaxRequest(){
+            //1) 비동기식 통신을 위한 Ajax
+            let xhr = new XMLHttpRequest();
+            
+            //2) 비동기식 보낼 서버의 주소를 변수에 저장
+            //Access-Control-Allow-Origin
+            let url = "http://192.168.0.3:8080/Web_0530_AJAX/myMsg";
+
+            //3) 비동기식으로 서버에 보낼 metho, url, 비동기식 으로 준비 함수
+            xhr.open("GET", url, true);
+
+            //4) 요청 완료 처리 함수
+            xhr.onreadystatechange = function(){
+                if(xhr.readyState === 4 && xhr.status === 200){
+                    //정상 처리 되었을때 Callback Function
+                    // let hr = xhr.responseText.split('"', ':', '}', '{');
+                    // document.getElementById('name').innerHTML = hr[1];
+                    // document.getElementById('msg').innerHTML = hr[0];
+
+                    let data = JSON.parse(xhr.responseText);
+                    // console.log(xhr.responseText);
+                    // console.log(data);
+
+                    // document.write(`xhr.responseText : ${typeof(xhr.responseText)}`); 
+                    // document.write(`<p>`);
+                    // document.write(`xhr.responseText : ${xhr.responseText}`); 
+                    // document.write(`<p>`);
+
+                    // document.write(`json 변환 : ${typeof(data)}`);
+                    // document.write(`<p>`);
+                    // document.write(`json 변환 : ${data}, ${data.msg}, ${data.name}`);
+                    // document.write(`<p>`);
+                     data.map((e) => {
+                        document.getElementById('name').innerHTML= e.name;
+                        document.getElementById('msg').innerHTML = e.msg;
+                     });
+                    
+
+                }
+            }
+            xhr.send();
+        }
+
+        //btn1 클릭시 sendAjaxRequest() 호출
+        document.getElementById('btn').addEventListener("click", ()=>{            
+            sendAjaxRequest();
+        });
+    </script>   
+</body>
+</html>

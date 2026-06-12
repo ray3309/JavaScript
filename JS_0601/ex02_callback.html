@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex02_callback</title>
+</head>
+<body>    
+    <script>
+        //콜백 함수(Callback Function)
+        // 다른 함수에 인자로 전달, 추후 실행되는 함수
+        //
+
+        function greet(name, callback){
+            document.write("Hello! " + name);
+            callback();
+        }
+
+        //함수 호출시에 인자 값으로 익명함수를 정의해서 전달 가능
+        greet("희상님", function(){
+            //document.write(" 반가워!");
+            //document.write(`<p>`);
+        })
+
+        greet("수지님", function(){
+            //document.write(" 반가워!");
+            //document.write(`<p>`);
+        })
+
+        // setTimeout(function(){
+        //     document.write("Test");
+        // }, 3000);
+
+        // let i = 0;
+        // interval = 1000;
+        // setInterval(function(){
+        //    document.write(`i => ${i} <br>`);
+        //    i++;
+        // }, interval);
+    </script>
+</body>
+</html>

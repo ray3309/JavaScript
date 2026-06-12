@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>인접 관계 선택자&하위 요소 선택자</title>
+</head>
+<body>
+    <div id="wrap">
+        <h1>인접 관계 선택자</h1>
+        <p>내용1</p>
+        <section>
+                <h1>하위 요소 선택자</h1>
+                <p>내용2</p>
+        </section>
+    </div>
+    <script>
+        $(function(){
+            //인접 관계 선택자
+            //1. 자식 선택자(> : 바로 아래의 자식 요소 선택)
+            // $('#wrap > h1').css('color', 'magenta');
+            //2. 후손 선택자(공백 : 모든 자손 요소 선택)
+            // $('#wrap h1').css('color', 'magenta');
+            //3. 형제 선택자(~ : 같은 부모를 가진 형제 요소 모두 선택)
+            // $('#wrap p ~ section').css('color', 'magenta');
+            //4. 인접 형제 선택자(+ : 같은 부모를 가진 바로 다음 형제 요소 선택)
+            $(function() {
+                $('#wrap > h1').css('border', '2px dashed #f00');
+
+                $('#wrap > section').children()
+                    .css({
+                        'background-color': 'lightblue',
+                        'border': '2px dashed #00f'
+                        });
+                });
+        });
+    </script>
+</body>
+</html>

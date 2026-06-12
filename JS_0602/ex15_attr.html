@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    
+    <img src="images/prod1.jpg" id="img1">
+    <button id="btn1">Click</button>
+    <button id="btn2">Change Image</button>
+
+    <script>
+        $(()=>{
+            $('#btn1').click(() => {
+                let src = $('#img1').attr('src');
+                let id = $('#img1').attr('id');
+                alert(`src: ${src}, id: ${id}`);
+            });
+
+            $('#btn2').click(() => {
+                $('#img1').attr('src', 'images/prod2.jpg');
+            });
+        });
+    </script>
+
+</body>
+</html>

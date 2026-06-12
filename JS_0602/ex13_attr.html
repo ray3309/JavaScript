@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>Attribute</title>
+</head>
+<body>
+    <h1>Attribute</h1>
+    <div id="target1"></div>
+    <p><button id="btn1">Display Foods</button></p>
+    <div id="target2"></div>
+    <p><button id="btn2">Display price</button></p>
+    <div id="target3"></div>
+    <p><button id="btn3">Map Button</button></p>
+    <script>
+        //자바스크립트 배열
+        let arr1 = ["돈까스", "카레", "냉면", "순대국", "김치찌개", "김밥"];
+        let arrobj =[{food: "돈까스", price: 8000},
+                    {food: "카레", price: 7000},
+                    {food: "냉면", price: 6000},
+                    {food: "순대국", price: 5000},
+                    {food: "김치찌개", price: 4000},
+                    {food: "김밥", price: 3000}];
+        
+        //jQuery 배열each
+        $('#btn1').click(() =>{
+            
+            $.each(arrobj, function(index, item){
+           //document.write(`Index: ${index}, Item: ${item}`);            
+           $('#target1').append(`<p style="color:red">Index: ${item.food}</p>`);
+            });
+        });
+
+        $('#btn2').click(() =>{
+           $('#target2').empty(); //기존 내용 제거
+
+           $.each(arrobj, function(index, item){
+           //document.write(`Index: ${index}, Item: ${item}`);            
+           $('#target2').append(`<p style="color: orange">  ${item.food} / ${item.price}</p>`);
+            });
+        });
+
+        // $.each(arrobj.filter(item => item.price > 5000), function(index, item){
+        //     document.write(`Index: ${index},    food: ${item.food},     Price: ${item.price}`); 
+        //     document.write("<br>");           
+        // });
+
+        //map() 메서드 사용
+        // $('#btn3').click(() => {
+        //     let result = $.map(arrobj, function(e, i) {
+        //         if(i.food === "순대국"){
+        //             return i;
+        //         }
+        //     });
+        //     console.log(result);
+        // });
+
+        //target3에 넣어보기
+        $('#btn3').click(() => {
+            let result = $.map(arrobj, function(e, i) {
+                if(i.food === "순대국"){
+                    return e;
+                }
+            });
+        
+            $('#target3').append(`${result[0].food} / ${result[0].price}`);    
+        });
+        
+
+
+
+    </script>
+</body>
+</html>

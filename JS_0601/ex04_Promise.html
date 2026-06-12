@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex04_Promise</title>
+</head>
+<body>
+
+    <script>
+        /*
+            Promise
+            - 비동기 작업의 성공(resolve) 또는 실패(reject) 결과를 추후 처리 가능 하도록 해주는 객체
+            .then(), .catch() 체이닝 가능
+        */
+        let myPromise = new Promise((resolve, reject)=>{
+            let succ = true;
+           (succ === true) ? resolve("작업 성공!") : reject("작업 실패!");
+        });
+
+        //myPromise.then(func(result){}).catch(func(err){});
+        myPromise.then(result => {
+            console.log(`Promise의 결과 : ${result}`);
+        }).catch(error => {
+            console.log(error);
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Ajax 예제</h1>
+        <table>
+            <thead>
+                <tr>
+                    <td>이름</td>
+                    <td>메세지</td>
+                    <td>그룹</td>
+                </tr>
+            </thead>
+
+            <tbody id="target">                
+            </tbody>
+
+            <tfoot>
+                <tr><td colspan="2"><button id="btn">클릭</button></td></tr>
+            </tfoot>
+        </table>
+    </div> 
+
+    <script>
+        function sendAjaxReq(){
+            let xhr = new XMLHttpRequest();
+            let url = 'http://192.168.0.3:9241/Web_0530_AJAX/ObjMapper';
+            xhr.open('GET', url, true);
+            xhr.onreadystatechange = () =>{
+                if(xhr.readyState === 4 && xhr.status === 200){
+                    //console.log(xhr.responseText);
+                    let data = JSON.parse(xhr.responseText);
+                    console.log(data);
+
+                    renderMsgList(data);
+                }
+            }
+            xhr.send();
+        }
+
+        function renderMsgList(msgList){
+            const tbodys = document.getElementById('target');
+            tbodys.innerHTML = '';
+            let tag =  ``;
+            msgList.map(e =>{
+                    tag += `<tr>`;                
+                    tag += `<td>${e.name}</td>`;
+                    tag += `<td>${e.msg}</td>`;
+                    tag += `<td>${e.gp}</td>`;
+                    tag += `</tr>`;
+            });
+            tbodys.innerHTML = tag;
+        }
+        document.getElementById('btn').addEventListener('click', ()=>{
+            sendAjaxReq();
+        })
+    </script>    
+</body>
+</html>

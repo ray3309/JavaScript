@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>ex03_ajax</title>
+</head>
+
+<body>
+    <h1>Ajax 기본 마무리</h1>
+    <div id="wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>작성자</th>
+                    <th>내용</th>
+                    <th>조회수</th>
+                    <th>등록IP</th>
+                    <th>날짜</th>
+                </tr>
+            </thead>
+            <tbody id="target">
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="7">
+                        <button id="btn1">Data Load</button>
+                        <button id="btn2">JQuery Ajax Load</button>
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <script>
+        let myFetch = async(url)=>{
+            await fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    console.log("받은 데이터 : ", data);
+                    renderBoardList(data);
+                })
+                .catch(err => {
+                    console.error("에러발생", err);
+                })
+        }
+
+        window.onload = function(){
+            //let url = "http://192.168.0.3:8080/Web_0604_AJAX/BoardList.jsp";
+            //myFetch(url);
+        }
+
+        document.getElementById('btn1').addEventListener('click', function () {
+             let url = "http://192.168.0.3:8080/Web_0604_AJAX/BoardList.jsp";
+            myFetch(url);
+        })
+
+        // normal
+        function renderBoardList(data) {
+            const tbodys = document.getElementById('target');
+            tbodys.innerHTML = '';
+            let tag = ``;
+            data.map(e => {
+                tag += `<tr>`;
+                tag += `<td>${e.num}</td>`;
+                tag += `<td>${e.subject}</td>`;
+                tag += `<td>${e.writer}</td>`;
+                tag += `<td>${e.bcont}</td>`;
+                tag += `<td>${e.hit}</td>`;
+                tag += `<td>${e.reip}</td>`;
+                tag += `<td>${e.rdate}</td>`;
+                tag += `</tr>`;
+            });
+            tbodys.innerHTML = tag;
+        }
+
+        // jquery
+        function renderBoardList2(data){
+            $('#target').html("");
+            let tag = ``;
+
+            $.each(data, (i, e) => {
+                tag += `<tr>`;
+                tag += `<td>${e.num}</td>`;
+                tag += `<td>${e.subject}</td>`;
+                tag += `<td>${e.writer}</td>`;
+                tag += `<td>${e.bcont}</td>`;
+                tag += `<td>${e.hit}</td>`;
+                tag += `<td>${e.reip}</td>`;
+                tag += `<td>${e.rdate}</td>`;
+                tag += `</tr>`;
+            });
+            $(`#target`).html(tag);
+        }
+
+        // jQuery 시작
+         $(() => {
+            $("#btn2").click(()=>{
+                 let url = "http://192.168.0.3:8080/Web_0604_AJAX/BoardList.jsp";
+                 $.ajax({
+                    url:url,
+                    dataType:"json",
+                    success:function(data){
+                        renderBoardList2(data);
+                    },
+                    error:function(e){
+                        console.log(e);
+                    }
+                 });
+            });
+         });
+    </script>
+</body>
+
+</html>

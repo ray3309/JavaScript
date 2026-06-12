@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex01_Function.html</title>
+</head>
+<body>    
+    <script>
+        // 매개변수를 사용한 함수 선언 및 호출
+        function addNumber(num1, num2){
+            let sum = num1 + num2;
+            return sum;
+        }
+        let result = addNumber(2, 3);
+        console.log(typeof(result));
+        document.write(`두수를 더한 값 : ${result}`);
+    </script>
+</body>
+</html>

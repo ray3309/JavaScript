@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>위치</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+</head>
+<body>
+    <h1>탐색 선택자</h1>
+    <ul id="menu1">
+        <li>내용1-1</li>
+        <li>내용1-2</li>
+        <li>내용1-3</li>
+        <li>내용1-4</li>
+    </ul>
+    <ul id="menu2">
+        <li>내용2-1</li>
+        <li>내용2-2</li>
+        <li>내용2-3</li>
+    </ul>
+
+    <script>
+        $(function(){
+            let obj = [
+                {name: '홍길동'},
+                {name: '김철수'},
+                {name: '이영희'}
+            ];
+
+            //obj.each(function(key, value){});
+
+            $(obj).each((k, v) => {
+                 console.log(k + ":", v);
+            });
+
+            console.log('------------------');
+
+            //$.each(obj, function(key, value){});
+
+            $.each($('#menu2 li'), (k, v) => {
+                console.log(k + ":", v);
+            });
+
+            console.log('------------------');
+
+            $.each($('#menu2 li'), (k) => {
+                console.log(k + ":", $(this));
+            });
+            
+            console.log('------------------');
+
+            $.each(obj, (k, v) => {
+               $('#menu1').append(`<li>${v.name}</li>`);
+            });
+        });
+    </script>
+</body>
+</html>

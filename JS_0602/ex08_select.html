@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탐색 선택2</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+</head>
+<body>
+
+    <h1>탐색 선택자</h1>
+    <ul id="menu1">
+        <li>내용1-1</li>
+        <li>내용1-2</li>
+        <li>내용1-3</li>
+        <li>내용1-4</li>
+    </ul>
+    <ul id="menu2">
+        <li>내용2-1</li>
+        <li>내용2-2</li>
+        <li>내용2-3</li>
+    </ul>
+
+    <script>
+        $(function(){
+            // 첫번째 내용1-1 요소의 글자색을 마젠타로 변경
+            $('#menu1 li:nth-child(1)').css('color', 'magenta');
+            
+            // 짝수번째 요소의 테두리를 빨간색 점선으로 변경
+            $('#menu1 li:nth-child(2n)').css('border', '2px dashed #f00');
+
+            // 마지막에서 2번째 요소의 배경색을 시안으로 변경
+            $('#menu2 li:nth-last-child(2)').css('background-color', '#0ff');
+        });
+    </script>
+</body>
+</html>

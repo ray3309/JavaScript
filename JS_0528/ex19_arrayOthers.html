@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex19_arrayOthers</title>
+</head>
+<body>
+    <h1>배열의 기타</h1>
+    <script>
+        // 배열 선언 하고 생성
+        let season = [];
+        
+        console.log(season.length);
+        console.log(`***********`);
+        document.write(` season 배열의 길이 : ${season.length}`);
+        document.write(`<hr>`);
+
+        //배열에 값을 저장
+        season[0] = 'spring';
+        season[1] = 'summer';
+
+        console.log(season);
+        console.log(season.length);
+        console.log(`***********`);
+
+        document.write(` season 배열의 값 : ${season}`);
+        document.write(`<hr>`);
+        document.write(` season 배열의 길이 : ${season.length}`);
+        document.write(`<hr>`);
+
+        //Array객체 인스턴스 
+        let fruits = new Array("사과", "복숭아", "포도");
+        document.write(` fruits 배열의 값 : ${fruits}`);
+        document.write(`<hr>`);
+        document.write(`fruits 배열의 길이 : ${fruits.length}`);
+        document.write(`<hr>`);
+        fruits[4] = "배";
+        document.write(`fruits 배열에 값 추가 후 : ${fruits}`);
+        document.write(`<hr>`);
+        document.write(`fruits 배열에 값 추가 후 길이 : ${fruits.length}`);
+
+        document.write("<h2>기본 for</h2>");
+        for(let i = 0; i<fruits.length; i++){
+            document.write(`<p>${fruits[i]}</p>`);
+        }
+        document.write("<hr>");
+        document.write("<h2>forEach()</h2>");
+        let animals = ['tiger','lion','bear','bird'];
+
+        // 배열 요소 반복 arr.forEach((e)=>{});
+        // 배열 요소 반복시 인덱스 arr.forEach((e,idx)=>{});
+        // 배열 요소 반복시 인덱스, array : arr.forEach((e,idx,array)=>{});
+        // () => {}. (()=>{})();
+        animals.forEach((e, i) => {
+            document.write(`<p>${i} ==> ${e}</p>`);
+        });
+
+        document.write("<hr>");
+        animals.forEach((e, i, array) => {
+            document.write(`<p>[${array}][${i}] => ${e}</p>`);            
+        });
+    </script>
+</body>
+</html>

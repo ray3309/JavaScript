@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>onClick 이벤트</title>
+</head>
+<body>
+    <input type="button" name="msg" id="msg" value="test">
+    <input type="button" name="msg2" id="msg2" value="test2">
+    <div id="target"></div>
+
+    <button id="btn1" onclick="alert('메세지1')">Click1</button>
+    <button id="btn2" onclick="alert(document.getElementById('msg').value)">Click2</button>    
+    <button id="btn3" onclick="console.log(document.getElementById('target').innerHTML='테스형')">Click3</button>
+    <button id="btntarget" onclick="document.getElementById('target').innerHTML = '윤희상'">Click4</button>
+    <button id="btn5" onclick="document.getElementById('target').innerHTML = document.getElementById('msg2').value">Click5</button>
+
+</body>
+</html>

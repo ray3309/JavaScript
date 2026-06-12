@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex06_Function.html</title>
+</head>
+
+<body>
+    <script>
+        // 매개변수가 있는 즉시 실행 함수 사용하기
+        (function (a, b) {   // 함수 선언을 위한 매개변수
+            sum = a + b;
+        }(100, 200));       // 마지막에 함수 실행을 위한 인수 		
+        document.write(`함수 실행 결과 : ${sum}`);
+    </script>
+</body>
+
+</html>

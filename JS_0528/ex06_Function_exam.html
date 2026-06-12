@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="wrap">
+        Number : <input type="number" name="n" id="n" step="1" min="0">
+        <button onclick="test()">Click</button>
+        <div id="target"></div>
+    </div>
+    <script>
+        // n에 입력한 값이 연산된 후 target에 출력 되도록 하시오
+        // 100 입력 후 버튼을 클릭하면 101출력
+        function test(){
+            let n = document.getElementById("n").value;
+                        
+            (function(m){                                
+                sum = parseInt(m)+1;
+                //console.log(`sum : ${sum}, m : ${m}`);
+            })(n);
+            document.getElementById("target").innerHTML = sum;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex02_Function.html</title>
+</head>
+<body>
+    <script>
+        //매개변수 기본값 사용
+        function myFunc(n1, n2=10, n3=20){
+            console.log(`n1:${n1}, n2:${n2}, n3:${n3}`);
+            return n1+n2+n3;
+        }
+        let result = myFunc(5); // n1에 5만 대입, 나머지는 기본값으로 대체(n2=10, n3=20)
+        document.write("인자 n1의 값만 5로 넣어서 호출 결과 : " + result + "<br>");
+        
+        //n1, n2 인자만 넣어서 호출
+        result = myFunc(5, 5);
+        document.write("인자 n1, n2의 값만 5로 넣어서 호출 결과 : " + result + "<br>");
+
+        //n1,n2,n3 인자만 넣어서 호출
+        result = myFunc(5, 5, 5);
+        document.write("인자 n1, n2, n3의 값을 모두 5로 넣어서 호출 결과 : " + result + "<br>");
+    </script>
+</body>
+</html>

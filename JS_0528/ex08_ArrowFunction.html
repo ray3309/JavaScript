@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 매개변수가 있을 때 화살표 함수로 변경
+        let hi = function(user) {
+            document.write(`${user}님, 안녕하세요`);
+        };
+        hi('테스형');
+        document.write(`<hr>`);
+
+        // 매개변수 함수를 화살표 함수로 변경
+        let hi2 = user => { document.write(`${user}님, 안녕하세요`) };
+        hi2(`엑스맨`);
+    </script>
+</body>
+</html>

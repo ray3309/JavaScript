@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex02_map</title>
+</head>
+<body>
+    <div id="container">
+        <h1>Map활용</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>이름</th>
+                    <th>나이</th>
+                </tr>
+            </thead>
+            <tbody id="target"></tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">
+                        <button id="btn1" class="button" onclick="myArrowbtn1()">클릭1</button>
+                        <button id="btn2" class="button" onclick="myArrowbtn2()" >클릭2</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div> 
+    
+    <script>
+        // 함수 정의()
+        // function mybtn1() {
+        //     alert("버튼1이 클릭");            
+        // }
+
+        // mybtn1() 를 Arrow Function으로
+        const myArrowbtn1 = () => {
+            let data = "버튼1이 클릭";
+            let tag = `<tr><td colspan="3">${data}</td></tr>`;
+            document.getElementById('target').innerHTML = tag;
+        }
+        
+
+        // function mybtn2() {
+        //     alert("버튼2이 클릭");            
+        // }
+        // mybtn1() 를 Arrow Function으로
+        const myArrowbtn2 = () => {
+            let data1 = ["1", "희상", "43"];
+
+            let tag = `<tr><td>${data1[0]}</td>
+                           <td>${data1[1]}</td>
+                           <td>${data1[2]}</td>
+                       </tr>`;
+            document.getElementById('target').innerHTML = tag;
+
+        } 
+
+        function mybtn1(){
+            //alert("버튼1이 클릭");
+            //id란 속성으로 해당 HTML을 가져오기 이때 해당 태그의 특징을 파악!!!
+            //
+            let data = "버튼1이 클릭";
+            let tag = `<tr><td colspan="3">${data}</td></tr>`;
+            document.getElementById('target').innerHTML = tag;
+        }
+
+        function mybtn2(){
+            let data1 = ["1", "희상", "43"];
+
+            let tag = `<tr><td>${data1[0]}</td>
+                           <td>${data1[1]}</td>
+                           <td>${data1[2]}</td>
+                       </tr>`;
+            document.getElementById('target').innerHTML = tag;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>ex16_exam</title>
+
+</head>
+
+<body>
+    <img src="images/prod1.jpg" id="img" style="width: 300px;">
+    <div id="target"></div>
+    <button id="btn1">click</button>
+    <script>
+        $(function () {
+            //문제 버튼을 클릭을 하면 
+            //배열의 이미지들을 p > img 안에 배치하면서 target에  추가한다.
+            //이때 각 이미지들은 스타일에 명시한 imgResize CSS 를 동적으로 추가한다.
+            //-----------------------------------------------------------
+            //버튼이 클릭이 된 후 생성된 이미지 메뉴들을 마우스오버를 했을 때 
+            //id가 img1에  선택된 이미지의 메뉴의 이미지가 교체된다. 
+
+
+            let arr1 = ['prod1.jpg', 'prod2.jpg', 'prod3.jpg', 'prod4.jpg', 'prod5.jpg'];   // 이미지 배열로 저장
+            $('#btn1').click(() => {   // 버튼1 클릭 시 실행
+
+                $.each(arr1, function (i, e) {   // 향상된 for문
+                    //t타겟이라는 영역을 찾아내서 ... imgsrc 코드를 추가하면서 img 리사인트라는것을 addClass를 추가 
+                    //최종적으로 css에서 위드(넓이)를 추가함
+                    // addClass를 append해서 마지막으로 css함 . 
+                    $('#target').append(`<img src="images/${e}" id="img${i}" alt="img${e}">`);
+                    $('#target img').addClass('imgResize'); //append한 img에 addClass를 사용하여 외부 css를 적용함.                     
+                    $(`#img${i}`).on("mouseover focus", function () { //append된 이미지들에 mouseover focus를 사용하여 
+                        $('#img').attr('src', `images/${e}`); //오버시 attr되어 이미지가 바뀌도록 적용함.
+                    })
+                });
+            });
+        });
+
+    </script>
+</body>
+
+</html>

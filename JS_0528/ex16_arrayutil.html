@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        
+    </div>
+
+    <script>
+        // Array Object Mthod
+        let nums = [1,2,3];
+        let chars = ['a', 'b', 'c', 'd'];
+
+        let NumsChars = nums.concat(chars);
+        let charsNums = chars.concat(nums);
+
+        document.write(`num에 chars 합치면 : ${NumsChars}, \ 
+            <br> chars에 nums 합치면 : ${charsNums}`);        
+        document.write(`<hr>`);
+
+        //배열 안의 요소 합치기 join()
+        let string1 = nums.join();
+        document.write(`구분자 없이 : ${string1}<br>`);
+
+        let string2 = chars.join('/');
+        document.write(` / 구분자 지정 : ${string2}<br>`);
+        document.write(`<hr>`);
+
+        // 요소 추가 - new length value return push(latest add) / unshift(first add)
+        let ret1 = nums.push(4,5);  // 뒤에 추가
+        document.write(` length : ${ret1}, | 배열 : ${nums}<br>`);        
+        let ret2 = nums.unshift(0); // 맨 앞에 추가
+        document.write(` length : ${ret2}, | 배열 : ${nums}`);
+        document.write(`<hr>`);
+
+        // 요소 추출 - pop element return pop(latest char) / shift(latest char)
+        let poped1 = chars.pop();    // 맨 마지막 문자를 꺼냄(d)
+        document.write(` Pop Element : ${poped1}, 배열 : ${chars}<br>`);
+        let poped2 = chars.shift();  // 맨 앞의 문자를 꺼냄(a)
+        document.write(` Pop Element : ${poped2}, 배열 : ${chars}`);
+        document.write(`<hr>`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numbers = [1,2,3,4,5,6,7,8,9,10];
+
+        let evenNumbers1 = [];  //일반 for
+        let evenNumbers2 = [];  //arr.forEach
+        let evenNumbers3 = [];  //for of
+
+
+        // Normal For
+        for(let nLoop = 0; nLoop < numbers.length; nLoop++){
+            
+            if(numbers[nLoop] % 2 === 0)
+                evenNumbers1.push(numbers[nLoop]);
+        }
+        document.write(`일반 For문으로 짝수는 = [${evenNumbers1}]`);
+        document.write(`<p>`);
+
+        // arr.forEach
+        numbers.forEach(e => {
+            if(e%2 === 0)
+                evenNumbers2.push(e);
+        });
+        document.write(`arr.forEach문으로 짝수는 = [${evenNumbers2}]`);
+        document.write(`<p>`);
+
+        // for of
+        for (const e of numbers) {
+            if(e%2 === 0)
+                evenNumbers3.push(e);
+        }
+        document.write(`for of문으로 짝수는 = [${evenNumbers3}]`);
+        document.write(`<p>`);
+
+
+        document.write(`======================================<p>`);
+        let evenNumbersFilter = numbers.filter(e=>e%2 === 0);
+        document.write(`filter 문으로 짝수는 = [${evenNumbersFilter}]`);
+        document.write(`<p>`);
+    </script>
+</body>
+</html>

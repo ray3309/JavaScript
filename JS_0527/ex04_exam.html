@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #111;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        td {
+            width: 80px;
+            height: 70px;
+            border: 1px solid #555;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        p {
+            color: red;
+            font-size: 32px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <script>
+        let nPeopelCount = parseInt(prompt("입장객은 몇 명인가요?"));
+        let nGroupCount = parseInt(prompt("한 줄에 몇 명씩 앉습니까?"));
+        let count = 0;
+
+        document.write("<table>");
+        document.write("<h1>자리 배치도</h1>");
+        document.write("<tr>");        
+
+        for (let nloop = 1; nloop <= nPeopelCount; nloop++) {
+            count++;
+            
+            document.write(`<td>좌석 ${nloop}</td>`);
+
+            if (count % nGroupCount === 0) {
+                document.write("</tr><tr>");
+            }
+        }
+
+        document.write("</tr>");
+        document.write("</table>");
+
+    </script>
+
+</body>
+
+</html>

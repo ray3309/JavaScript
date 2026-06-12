@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex12_imgsrc</title>
+
+    <!-- onmuseover : 마우스를 올렸을때 이벤트 발생, this 자신의 주소 -->
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #warp {display: flex; gap: 20px;}
+        #main{
+            border: 2px solid #ccc;
+            padding: 10px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        #main img{
+            width: 400px;
+            height: auto;
+            display: block;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul li{
+            margin-bottom: 10px;
+        }
+
+        ul img {
+            width: 100px;
+            height: auto;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border 0.3s;            
+        }
+
+        ul img:hover {
+            border: 2px solid #007BFF;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div id="warp">
+        <div id="main">
+            <img src="images/prod1.jpg" id="target">
+        </div>          
+        <ul id="litarget">
+            <!--
+            <li><img src="images/prod1.jpg" onmouseover="ChangeImg(this)" alt="Product 1"></li>      
+            <li><img src="images/prod2.jpg" onmouseover="ChangeImg(this)" alt="Product 2"></li>                       
+            <li><img src="images/prod3.jpg" onmouseover="ChangeImg(this)" alt="Product 3"></li>            
+            <li><img src="images/prod4.jpg" onmouseover="ChangeImg(this)" alt="Product 4"></li>
+            <li><img src="images/prod5.jpg" onmouseover="ChangeImg(this)" alt="Product 5"></li>
+            <li><img src="images/prod6.jpg" onmouseover="ChangeImg(this)" alt="Product 6"></li> -->
+
+        </ul>
+    </div>
+    <script>
+        function ChangeImg(imgAddr){
+            //console.log("마우스 오버!" + document.getElementById('target').src);
+            //console.log(`선택한 이미지 src : ${img.src}`);
+            document.getElementById('target').src = imgAddr.src;
+        }
+
+        // 브라우저가 로딩이 완료 될때까지 기다렸다가 함수를 실행
+        window.onload = function(){
+            let tag = ``;
+            for(let i = 1; i<7; i++){
+                tag = `<li><img src="images/prod${i}.jpg" onmouseover="()=>ChangeImg(this)"></li>`
+            }
+            document.getElementById('litarget').innerHTML = tag;           
+            
+            //페이지가 로드될 때 첫 번째 이미지를 기본으로 설정
+            //document.getElementById('target').src = document.querySelector('ul li img').src;
+        }
+
+        funct
+    </script>
+    
+</body>
+</html>

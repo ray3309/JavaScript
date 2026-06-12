@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>ex12_exam</title>
+</head>
+<body>
+        <div id="wrap">
+        <h1>exam</h1>
+        <p>
+            <input type="text", id="name">
+            <input type="number", id="age">
+        </p>
+        <p><button id="btn1">Click1</button></p>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        // $(function(){            /*
+        //     $('#btn1').click(()=>{
+        //         let msg = $('#msg').val();
+        //         let age = parseInt($('#age').val());
+        //         console.log(`msg : ${msg}, age : ${age}`);
+        //         (age<20) ? $('#result').text(`"${msg}" ${age}세는 미성년자 입니다.`) : 
+        //                    $('#result').text(`"${msg}" ${age}세는 성년입니다.`);
+        //     });
+        //     */
+        // });
+
+        $(function(){
+            $('#age').on("input", function() {
+                let name = $('#name').val();
+                let age = parseInt($('#age').val());
+                console.log(`name : ${name}, age : ${age}`);
+                (age<20) ? $('#result').text(`"${name}" ${age}세는 미성년자 입니다.`) : 
+                            $('#result').text(`"${name}" ${age}세는 성년입니다.`);
+            });
+        });
+
+        document.getElementById('#age').oninput
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>탐색 선택자1</title>
+</head>
+<body>
+    <h1>탐색 선택자</h1>
+    <ul id="menu">
+        <li>내용1</li>
+        <li>내용2</li>
+        <li>내용3</li>
+        <li>내용4</li>
+    </ul>
+
+    <script>
+        $(function(){
+            $('#menu li:first').css('background-color', 'lightblue');
+            $('#menu li:last').css('background-color', 'lightblue');
+            $('#menu li:even').css('background-color', 'lightyellow');
+            $('#menu li:odd').css('background-color', 'lightgreen');
+            
+            // 2번 인덱스 요소는 3번째 요소이므로 배경색을 마젠타로 변경
+            $('#menu li').eq(2).css('color', 'magenta');
+            $('#menu li:lt(2)').css('font-size', '30px');
+            $('#menu li:gt(2)').css('font-size', '12px');
+        });
+    </script>
+</body>
+</html>

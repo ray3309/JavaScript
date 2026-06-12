@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function addNumber(){
+            //인터프리터가 var sum을 미리 선언 해둔다 - 호이스팅
+            //var sum;
+            var sum = 10 + 20;
+            document.write(sum);
+            document.write("<hr>");
+            var sum = 10 * 20;
+            document.write(sum);    
+            document.write("<hr>");
+            if (sum > 10) {
+                var result ="실행";
+            } else {
+                var result ="미실행";
+            }  
+            document.write(result);    //실행      
+        }
+        addNumber(); //함수 호출
+        function addNumber2(){
+           
+            let sum = 10 + 20;
+            document.write(sum);
+            document.write("<hr>");
+            sum = 10 * 20;
+            document.write(sum);    
+            document.write("<hr>");
+            //if문 위에서 선언을 해야 ....
+            let result ="";
+            if (sum > 10) {
+                result ="실행";
+            } else {
+                result ="미실행";
+            }  
+            document.write(result);    //실행      
+        }
+         addNumber2(); //함수 호출
+
+    </script>
+</body>
+
+</html>

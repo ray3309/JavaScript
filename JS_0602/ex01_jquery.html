@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">    
+    <!-- jQuery Library Import CDN-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>    
+    <title>ex01_jquery</title>
+</head>
+<body>
+    <h1 id="title">jQuery 시작하기</h1>
+
+    <script>
+        //JQuery의 시작
+        // $(function(){
+        //     // jQuery 코드는 이곳에 작성
+        //     // $는 jQuery의 별칭
+        //     // ()는 선택자(selector)
+        //     // .ready()는 문서가 준비되면 실행되는 함수
+        //     // function(){}는 익명 함수(anonymous function)로, 문서가 준비되면 실행될 코드 블록을 정의
+        //     setTimeout(() => {                
+        //         //$('#title').text('jQuery로 제목 변경하기').css('color', 'magenta');
+
+        //         // JS방식
+        //         //document.getElementById('title').style.color = 'magenta';
+        //     }, 3000);            
+        // });
+
+        //$(function(){} 와 동일
+        window.onload = () =>{
+            setTimeout(() => {
+                //선택자                
+                document.getElementById('title').style.color = 'magenta';
+            }, 3000);            
+        }
+
+    </script>
+</body>
+</html>

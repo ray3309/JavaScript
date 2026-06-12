@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>ex02_select</title>
+</head>
+<body>
+    <h1 class="test">jQuery 선택자</h1>
+    <h2 id="tit">선택자</h2>
+    <h3 class="test">테스트</h3>
+
+    <script>
+        $(function(){
+            //선택자(selector)
+            //1. 태그 선택자
+            // $('h1').css('color', 'magenta');
+            //2. 아이디 선택자
+            // $('#title').css('color', 'magenta');
+            //3. 클래스 선택자
+            // $('.test').css('color', 'magenta');
+            //4. 자식 선택자
+            // $('h1 > h2').css('color', 'magenta');
+            //5. 후손 선택자
+            // $('h1 h3').css('color', 'magenta');
+
+            //전체 선택자(모든 요소 선택(사용시 주의!!!))
+            //$("*").css('border', '1px solid red').css('color', 'magenta');
+            // #아이디 선택자
+            $("#tit").css('background-color', 'blue').css('border', '2px solid red');
+
+            // .클래스 선택자
+            $('.test').css('background-color', 'yellow').css('border', '2px solid green');
+
+            // 태그(요소) 선택자
+            $('h3').css('background-color', 'cyan').css('border', '2px solid magenta');
+
+            //
+            $('h1, #tit').css('color', 'red');
+
+            $('h1.tit').css('font-size', '150px');
+
+        });
+    </script>
+</body>
+</html>

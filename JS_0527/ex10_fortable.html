@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex10_fortable.html</title>
+
+    <style>
+        table{
+            border-collapse: collapse;
+            width: 200px;
+            padding-top : 10%;
+            margin-top: 50px;
+        }
+        td, tr{
+            border: 1px dotted #000;
+            width: 100px;
+            height: 100px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="number" id="num" name="num">
+    <button onClick="IncreFor()">click</button>
+    
+    <table id="target">
+    </table>
+
+    <script>
+        function IncreFor(){
+            let tag = "";
+            let num = document.getElementById('num').value;
+            for(let i=0; i<=num; i++){
+                if(i === 0 )
+                    continue; // 0은 건너뛰고 다음 반복으로 넘어감
+
+                if(i%2===0){
+                    tag += "<tr style='background-color: red'>";                                                      
+                } else {
+                    tag += "<tr style='background-color: lightblue'>";
+                }
+                tag += "<td>"+i+"</td>";
+                tag += "</tr>";
+            }
+            document.getElementById('target').innerHTML = tag;
+        }
+    </script>
+</body>
+</html>

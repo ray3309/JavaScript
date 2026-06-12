@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>배열 요소 정렬</h1>
+    <script>
+        let numbers = [6,9,21,18];
+
+        document.write(`<p>${typeof(numbers[0])}</p>`); //number
+        document.write(`<p>${typeof(numbers.sort())}</p>`);
+
+        document.write(`<p>${numbers.sort(function(a,b){ return a-b;})}</p>`);
+
+        document.write(`<hr>`);
+        document.write(`<p>${numbers.sort((a,b) => a-b)}</p>`);
+        document.write(`<hr>`);
+        //document.write(`<p>${numbers.reserve()}</p>`);
+
+        const fruits = ["banana","apple","cherry"];
+        document.write(`<hr>`);
+        document.write(`<p>${fruits.sort()}</p>`);
+        document.write(`<hr>`);
+        //document.write(`<p>${fruits.reserve()}</p>`);
+
+        const users = [ {name: '테스형', age:30},
+                        {name: '우마형', age:20},
+                        {name: '고스형', age:5},
+        ]
+
+        document.write(`<hr>`);
+        let userSort = [...users.sort((a,b)=>a.age - b.age)];
+        console.log(`${userSort[0].name}, ${userSort[0].age}`);
+        console.log(`${userSort[1].name}, ${userSort[1].age}`);
+        console.log(`${userSort[2].name}, ${userSort[2].age}`);
+
+        // for of 문으로 출력
+        for (const e of userSort) {
+            document.write(`${e.name} => ${e.age} <br>`);
+        }
+    </script>
+</body>
+</html>

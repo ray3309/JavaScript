@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1>당첨자 발표</h1>
+        <input type="text" id="seed" name="seed">
+        <button onclick="totalFun()">Click</button>
+        <div id="target"></div>
+
+        <script>
+            function totalFun(){                
+                let seed = Document.getElementById('seed').value;
+                let picked = Math.floor((Math.random() * seed) + 1);
+                document.getElementById("target").innerHTML = `<p> 전체 응모자 : ${seed}명 : 당첨자 : ${picked}명 </p>`;
+            }            
+
+            //소수점 하한값, 상한값
+            //예) floor(3.9) => 3 / ceil(2.1) => 3
+            // ceil 메소드는 소숫점 이하 값이 0이상 이면 반올림 처리를 함
+            //let seed = prompt("전체 응모자 수:","");
+            // let picked = Math.floor((Math.random() * seed) + 1);
+            // document.write(`<p> 전체 응모자 : ${seed} 명 : ${picked} </p>`);
+
+        </script>
+    </div>
+</body>
+</html>

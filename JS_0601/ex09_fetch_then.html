@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // fetch + then : 외부 API요청시 사용하는 기본방식(비동기 ajax통신)
+        // fetch()는 http요청 후 Promise를 반환
+        let url = "http://192.168.0.3:8080/Web_0601_AJAX/boardDetail.jsp?num=1";
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                const JSONData = JSON.stringify(data);
+                console.log("파싱 데이터 : ", JSONData);
+                document.write(JSONData);
+            })
+            .catch(err =>{
+                console.log("에러발생", err);
+            })
+    </script>
+</body>
+</html>

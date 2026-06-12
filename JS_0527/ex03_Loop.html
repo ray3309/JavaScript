@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+        // 1~10 까지 짝수만 합산
+        let sum = 0; // 합산을 위한 변수 선언 및 초기화
+        let i = 0;
+        do{
+            if(i % 2 === 0 && i !== 0) { // 짝수인지 확인하는 조건문
+                sum += i; // 짝수일 경우 sum에 i를 더함
+                document.write(`${i} ..... ${sum} <br>`); // do-while문은 조건식이 참이든 거짓이든 최소한 한 번은 실행됨
+            }
+            i++; // 증감식 작성
+
+        }while( i < 11 ){} // do-while문은 조건식이 참이든 거짓이든 최소한 한 번은 실행됨
+    </script>
+</body>
+</html>

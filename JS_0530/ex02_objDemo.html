@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <p id="name"></p>
+    <p id="age"></p>
+    <p id="id"></p>
+    <p id="score"></p>
+
+    <button id="btn">클릭</button>
+    <button id="btn1">클릭2</button>
+
+    <script>
+        let obj = {};
+        console.log(typeof(obj));
+        let member = {
+            name:"희상",
+            age:43,
+            id:"ray"
+        };
+        // 추가
+        member.score = 100;
+
+        console.log(typeof(member));
+        console.log(`${member.name}, ${member.age},${member.id}`);
+        document.getElementById('btn').addEventListener("click", function(){
+            document.getElementById('name').innerHTML = `<span>${member.name}</span>`;
+            document.getElementById('age').innerHTML = `<span>${member.age}</span>`;
+            document.getElementById('id').innerHTML = `<span>${member.id}</span>`;
+            document.getElementById('score').innerHTML = `<span>${member.score}</span>`;
+        });
+
+        document.getElementById('btn1').addEventListener("click", function(){
+            obj.name = prompt("이름을 입력");
+            obj.age = prompt("나이를 입력");
+            obj.id = prompt("ID를 입력");
+            obj.score = prompt("점수를 입력");
+
+            document.getElementById('name').innerHTML = `<span>${obj.name}</span>`;
+            document.getElementById('age').innerHTML = `<span>${obj.age}</span>`;
+            document.getElementById('id').innerHTML = `<span>${obj.id}</span>`;
+            document.getElementById('score').innerHTML = `<span>${obj.score}</span>`;
+        });
+    </script>
+</body>
+</html>

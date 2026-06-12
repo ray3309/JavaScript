@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            font-size: 2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #wrap{
+            width: 450px;
+            height: 500px;
+            margin: auto;
+            background-color: #eee;
+            border: 1px solid #000;
+        }
+        #Red, #Green, #Blue{
+            background-color: magenta;
+            margin-right: 10px;
+            margin-left: 20px;
+            margin-top: 20px;
+            color: white;
+            width: 110px;
+            height: 110px;
+        }
+    </style>    
+</head>
+<body>
+    <div id="wrap">
+        <button id="Red" onclick="myFunc('red')">Red</button>
+        <button id="Green" onclick="myFunc('blue')">Blue</button>
+        <button id="Blue" onclick="myFunc('green')">Green</button>
+    </div>
+
+    <!-- script func 3 made background color change -->
+    <script>
+        function myFunc(color) {
+            document.getElementById('wrap').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>

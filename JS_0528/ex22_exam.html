@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>사용자 리스트</title>
+</head>
+
+<body>
+    <!-- 
+        Add 버튼 클릭 시 사용자 정보를 객체(object)로 생성 후 배열에 저장
+        List 버튼 클릭 시 저장된 사용자 목록을 테이블에 출력
+    -->
+
+    <form class="add-form">
+        <p>
+            이름(name):
+            <input type="text" name="name" id="name" autocomplete="off">
+        </p>
+
+        <p>
+            나이(age):
+            <input type="number" name="age" id="age" autocomplete="off">
+        </p>
+
+        <p>
+            주소(addr):
+            <input type="text" name="addr" id="addr" autocomplete="off">
+        </p>
+
+        <p>
+            <button type="submit">Add</button>
+            <button type="button" id="listBtn" onclick="viewList()">
+                List
+            </button>
+        </p>
+    </form>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>이름</th>
+                <th>나이</th>
+                <th>주소</th>
+            </tr>
+        </thead>
+
+        <tbody id="userList">
+            <!-- 사용자 리스트 출력 영역 -->
+        </tbody>
+    </table>
+
+    <script>
+
+        // form 요소 가져오기
+        const form = document.querySelector(".add-form");
+
+        // 사용자 정보를 저장할 배열
+        const list = [];
+
+        // submit 이벤트 처리
+        form.addEventListener("submit", function (e) {
+
+            // 기본 submit 동작(새로고침) 방지
+            e.preventDefault();
+
+            // 입력값 가져오기 + 앞뒤 공백 제거
+            const name = document.getElementById("name").value.trim();
+            const age = document.getElementById("age").value.trim();
+            const addr = document.getElementById("addr").value.trim();
+
+            // 빈 값 검사
+            if (name === "" || age === "" || addr === "") {
+                alert("이름, 나이, 주소를 모두 입력하세요.");
+                return;
+            }
+
+            // 사용자 객체 생성
+            const obj = {
+                name: name,
+                age: age,
+                addr: addr
+            };
+
+            // 배열에 저장
+            list.push(obj);
+
+            // 입력창 초기화
+            form.reset();
+        });
+
+        // 리스트 출력 함수
+        function viewList() {
+
+            let tag = "";
+
+            // 배열 데이터를 테이블 row로 생성
+            for (let i = 0; i < list.length; i++) {
+
+                tag += `
+                    <tr>
+                        <td>${list[i].name}</td>
+                        <td>${list[i].age}</td>
+                        <td>${list[i].addr}</td>
+                    </tr>
+                `;
+            }
+
+            // tbody에 출력
+            document.getElementById("userList").innerHTML = tag;
+        }
+
+    </script>
+
+</body>
+
+</html>

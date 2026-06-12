@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ex07_ArrowFunction.html</title>
+</head>
+<body>
+    <script>
+        //화살표 함수
+        const hi = function(){
+            return "테스형 안녕하세요!";
+        }
+        document.write(`<h1>[일반 함수 호출]</h1>`);
+        document.write(`<h2>함수 호출시 () 생략시 : </h2> ${hi}`); // => 테스형 안녕하세요!
+        document.write(`<hr>`);
+        document.writeln(`<h2>함수 호출시 () 포함 : </h2> ${hi()}`); // => function(){ return "테스형 안녕하세요!"; }
+        document.write(`<hr>`);
+
+        //중괄호 사용 표기 방법
+        const hi2 = () => {return "반가워요 테스형1";};
+        document.write(`<h1>[중괄호 사용 함수 호출]</h1>`);
+        document.write(`<h2>함수 호출시 () 생략시 : </h2> ${hi2} `);
+        document.write(`<hr>`);
+        document.write(`<h2>함수 호출시 () 포함 : </h2> ${hi2()}`);
+        document.write(`<hr>`);
+        
+        const hi3 = () => "반가워요 테스형2";
+        document.write(`<h1>[중괄호 생략 함수 호출]</h1>`);
+        document.write(`<h2>함수호출시 () 생략시 : </h2> ${hi3} `);
+        document.write(`<hr>`);
+        document.write(`<h2>함수호출시 () 포함 : </h2> ${hi3()}`);
+        document.write(`<hr>`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var x = 10;
+
+        function display(){
+            console.log(x);
+            console.log(y); //var 일때는 호이스팅 현상으로 인해 undefined 로 출력됨 
+            var y = 20;
+            console.log(y); //var y값을 초기화 시킨후 사용하므로 20이 출력
+        }
+        display();
+    </script>
+</body>
+</html>

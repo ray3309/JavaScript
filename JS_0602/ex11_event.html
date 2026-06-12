@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>Event</title>
+</head>
+<body>
+    <div id="wrap">
+        <h1>click Event</h1>
+        <p><button class="btn">버튼1</button></p>
+        <p id="t1">내용1</p>
+        <h2>Click 했을 때 선택자의 값을 받아오기</h2>
+        <p>
+            <input type="text", id="msg">
+        </p>
+        <p><button id="btn1">Click1</button></p>
+        
+        <hr>
+            <button class="btn2">버튼2</button>
+            <p id="res">test</p>
+
+        <button id="btn3">mouse</button>
+            <p id="res2"></p>
+    </div>
+
+    <script>
+        $(function(){
+            // btn이 클릭 했을때 t1의 글자색을 마젠타로 변경
+            $('.btn').click(()=>{
+                $('#t1').css('color', 'magenta');
+            }); 
+
+            $('.btn').dblclick(()=>{
+                $('#t1').css('color', 'black');
+            }); 
+
+            $('#btn1').click(()=>{
+                let msg = $('#msg').val();
+                console.log(`msg : ${msg}`);
+            });
+
+            $('#btn2').click(()=>{
+                $('#res').html('<span>Hello</span>');
+            });
+
+            //-----------------------------------------------
+            $('#btn3').on({
+                'mouseover focus': function(){
+                    $('#res2').css({'color': 'red'}).html("Welcome!");
+                },
+                'mouseout blur': function(){
+                    $('#res2').css({'color': 'green'}).html("맛있는 점심시간이다");
+                }
+            });
+
+        });
+    </script> 
+</body>
+</html>

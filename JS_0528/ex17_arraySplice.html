@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <script>
+            //array.splice(시작인덱스, 삭제할 개수, 추가할요소1, 추가할요소2, ....)
+            //인수가 1개 일때
+            let study = ['html', 'css', 'javascript', 'jquery', 'react', 'nodejs'];
+            
+            document.write(`변경전 배열 : ${study}<br>`);
+            let js = study.splice(3);   // 2번 인덱스 부터 끝까지 잘라냄
+            document.write(`반환된 배열 : ${js}<br>`);
+            document.write(`변경된 배열 : ${study}<br>`);
+            document.write(`<hr>`);
+
+            // 인수가 2개 일때
+            document.write(`js 배열 자르기 전 : ${js}<br>`);
+            let jquery = js.splice(1,1);
+            document.write(`반환된 배열 : ${jquery}<br>`);  //jquery
+            document.write(`변경된 배열 : ${js}<br>`);
+            document.write(`<hr>`);
+
+            // 인수가 3개 이상 일때(시작 인덱스에서 1개를 삭제 하고 세번째 인자값을 추가 시킴)
+            document.write(`js 배열 자르기 전 : ${js}<br>`);
+            let modernJS = js.splice(1,1, 'typescript');
+            document.write(`반환된 배열 : ${modernJS}<br>`);  //jquery
+            document.write(`변경된 배열 : ${js}<br>`);
+            document.write(`<hr>`);
+
+        </script>
+
+    </div>
+</body>
+</html>

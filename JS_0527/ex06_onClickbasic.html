@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        
+        body{
+            font-size: 2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #wrap{
+            width: 300px;
+            margin: auto;
+            background-color: #eee;
+        }
+        #btn{
+            background-color: brown;
+            color: #fff;
+            width: 200px;
+        }
+
+        #btn2{
+            background-color: brown;
+            color: #fff;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrap">
+        Message: <input type="text" name="msg" id="msg"><br>
+        <div id="target">여기는 타켓</div>
+        <button id="btn1" onclick="myFunc()">클릭1</button>
+        <button id="btn2" onclick="myFunc2()">클릭2</button>
+        <hr>
+        색상 : <input type="color" id="col" name="col"><br>
+    </div>
+    <script>
+        function myFunc(){
+            document.getElementById('target').innerHTML = '<p style="color: red">집에가자!</p>';
+        }
+
+        function myFunc2(){
+            let msg = document.getElementById('msg').value;
+            let color = document.getElementById('col').value;
+
+            document.getElementById('target').innerHTML = msg;
+            
+            console.log('color: ' + color);
+
+            //div id가 wrap인 배경색을 동적으로 변경
+            document.getElementById('wrap').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>

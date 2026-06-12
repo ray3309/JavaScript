@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+    <title>ex03_select</title>
+</head>
+<body>
+    <h1>인접 관계 선택자</h1>
+    <ul id="wrap">        
+        <li>리스트1
+            <ul>
+                <li id="list_1">리스트1-1</li>
+                <li>리스트1-2</li>
+            </ul>
+        </li>
+        <li>리스트2</li>
+        <li>리스트3</li>
+    </ul>
+    <script>
+        $(function(){
+            //인접 관계 선택자
+            //1. 자식 선택자(> : 바로 아래의 자식 요소 선택)
+            // $('#wrap > li').css('color', 'magenta');
+            //2. 후손 선택자(공백 : 모든 자손 요소 선택)
+            // $('#wrap li').css('color', 'magenta');
+            //3. 형제 선택자(~ : 같은 부모를 가진 형제 요소 모두 선택)
+            // $('#list1-1 ~ li').css('color', 'magenta');
+            //4. 인접 형제 선택자(+ : 같은 부모를 가진 바로 다음 형제 요소 선택)
+            $('#list1_1').parent().css('border', '2px dashed #f00');
+        });
+    </script>
+</body>
+</html>
